@@ -13,13 +13,19 @@ def find_min(arr):
 def find_min(arr):
     low = 0
     high = len(arr) - 1
+    minimum = float('inf')
 
-    while low < high:
+    while low <= high:
         mid = (low + high) // 2
 
-        if arr[mid] > arr[high]:
+        # Left half is sorted
+        if arr[low] <= arr[mid]:
+            minimum = min(minimum, arr[low])
             low = mid + 1
-        else:
-            high = mid
 
-    return arr[low]
+        # Right half is sorted
+        else:
+            minimum = min(minimum, arr[mid])
+            high = mid - 1
+
+    return minimum
